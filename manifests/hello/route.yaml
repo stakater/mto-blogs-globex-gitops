@@ -1,0 +1,11 @@
+# Opens the page in a browser, at https://hello-<namespace>.<apps domain>.
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: hello
+spec:
+  to: { kind: Service, name: hello }
+  port: { targetPort: 8080 }
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

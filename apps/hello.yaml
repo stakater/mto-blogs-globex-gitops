@@ -1,0 +1,18 @@
+# Application hello: Argo CD deploys the files in manifests/hello into
+# globex-dev, and applies each change on main.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello
+  namespace: globex-argocd
+spec:
+  project: globex
+  source:
+    repoURL: https://github.com/stakater/mto-blogs-globex-gitops
+    targetRevision: main
+    path: manifests/hello
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: globex-dev
+  syncPolicy:
+    automated: {}

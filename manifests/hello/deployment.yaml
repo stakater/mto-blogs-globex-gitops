@@ -1,0 +1,26 @@
+# A small web server. It runs on OpenShift's default security settings.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello
+  labels: { app: hello }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: hello }
+  template:
+    metadata:
+      labels: { app: hello }
+    spec:
+      containers:
+        - name: httpd
+          image: registry.access.redhat.com/ubi9/httpd-24:latest
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: page
+              mountPath: /var/www/html
+      volumes:
+        - name: page
+          configMap:
+            name: hello-page
